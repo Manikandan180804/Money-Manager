@@ -68,3 +68,34 @@ The application features a modern, premium design:
 - **Rich Color Palette**: Deep slates combined with vibrant emeralds and indigos.
 - **Dynamic Charts**: Interactive bars and doughnuts for financial analysis.
 - **Micro-animations**: Smooth transitions and hover effects.
+## Deployment on Render
+
+### 1. Deploy the Backend (Web Service)
+1.  Go to [Render.com](https://render.com/) and create a new **Web Service**.
+2.  Connect your GitHub repository.
+3.  Set the following:
+    *   **Name**: `money-manager-api`
+    *   **Root Directory**: `backend`
+    *   **Runtime**: `Node`
+    *   **Build Command**: `npm install`
+    *   **Start Command**: `npm start`
+4.  In the **Environment** tab, add:
+    *   `MONGODB_URI`: *Your MongoDB Atlas connection string*
+    *   `NODE_ENV`: `production`
+5.  Wait for the deploy to finish and copy your **Backend URL** (e.g., `https://money-manager-api.onrender.com`).
+
+### 2. Deploy the Frontend (Static Site)
+1.  On Render, create a new **Static Site**.
+2.  Connect the same GitHub repository.
+3.  Set the following:
+    *   **Name**: `money-manager-app`
+    *   **Root Directory**: `frontend`
+    *   **Build Command**: `npm install; npm run build`
+    *   **Publish Directory**: `dist`
+4.  In the **Environment** tab, add:
+    *   `VITE_API_URL`: `https://your-backend-url.onrender.com/api` (Replace with your actual backend URL)
+5.  In the **Redirects/Rewrites** tab:
+    *   Source: `/*`
+    *   Destination: `/index.html`
+    *   Action: `Rewrite`
+6.  Deploy! Your app will be live at `https://money-manager-app.onrender.com`.
